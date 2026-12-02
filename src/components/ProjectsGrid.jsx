@@ -73,7 +73,7 @@ export default function ProjectsGrid({ projects = [] }) {
       {/* Ambient background glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/3 -z-10 h-[500px] w-[500px] rounded-full bg-gold/5 blur-[160px]"
+        className="pointer-events-none absolute left-0 top-1/3 -z-10 h-[560px] w-[560px] rounded-full ambient-glow-soft"
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -92,7 +92,7 @@ export default function ProjectsGrid({ projects = [] }) {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-scroll rounded-2xl border border-white/[0.08] bg-surface/80 p-1.5 backdrop-blur-xl card-institutional sm:flex-wrap"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-scroll rounded-2xl border border-white/[0.08] bg-surface/95 p-1.5 card-institutional sm:flex-wrap"
           >
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id
@@ -102,7 +102,7 @@ export default function ProjectsGrid({ projects = [] }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 font-mono text-xs transition-all duration-200 ${
+                  className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 font-mono text-xs transition-colors duration-200 ${
                     isActive
                       ? 'bg-gold text-slate-950 font-semibold shadow-sm'
                       : 'text-slate-400 hover:bg-white/5 hover:text-white'
@@ -125,7 +125,7 @@ export default function ProjectsGrid({ projects = [] }) {
         {/* Featured Flagship Project (Shown in "All" view) */}
         {featuredProject && (
           <div className="mt-10 sm:mt-12">
-            <article className="group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-surface/75 card-institutional backdrop-blur-xl transition-all duration-300 hover:border-gold/40">
+            <article className="group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-surface/95 card-institutional transition-colors duration-200 hover:border-gold/40">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Media Preview (5 cols) */}
                 <div className="relative border-b border-white/[0.08] bg-slate-900/50 lg:col-span-5 lg:border-b-0 lg:border-r overflow-hidden min-h-[280px] sm:min-h-[320px]">
@@ -133,22 +133,23 @@ export default function ProjectsGrid({ projects = [] }) {
                     <img
                       src={featuredProject.image}
                       alt={featuredProject.title}
-                      width="800"
-                      height="500"
-                      loading="lazy"
-                      className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-105 filter contrast-105"
+                      width="960"
+                      height="536"
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[center_20%] transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.03]"
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80 pointer-events-none" />
 
                   {/* Badges on image */}
                   <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-surface/90 px-3 py-1 font-mono text-[11px] font-medium text-slate-200 backdrop-blur-md shadow-lg">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-surface/95 px-3 py-1 font-mono text-[11px] font-medium text-slate-200 shadow-lg">
                       <Sparkles size={12} className="text-gold" />
                       Featured Production
                     </span>
                     {featuredProject.website && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-surface/90 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-400 backdrop-blur-md shadow-lg">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-surface/95 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-400 shadow-lg">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                         Live Platform
                       </span>
@@ -193,7 +194,7 @@ export default function ProjectsGrid({ projects = [] }) {
                         href={featuredProject.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-2.5 font-mono text-xs font-semibold text-slate-950 shadow-sm transition-all hover:bg-gold-light hover:shadow-md"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-2.5 font-mono text-xs font-semibold text-slate-950 shadow-sm transition-colors duration-200 hover:bg-gold-light"
                       >
                         <span>Launch Platform</span>
                         <ArrowUpRight size={15} />
@@ -222,7 +223,7 @@ export default function ProjectsGrid({ projects = [] }) {
           {regularProjects.map((p) => (
             <article
               key={p.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-surface/70 backdrop-blur-xl card-institutional-hover"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-surface/95 card-institutional-hover"
             >
               {/* Media Thumbnail */}
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-slate-900/60">
@@ -230,10 +231,11 @@ export default function ProjectsGrid({ projects = [] }) {
                   <img
                     src={p.image}
                     alt={p.title}
-                    width="600"
-                    height="375"
-                    loading="lazy"
-                    className="h-full w-full object-cover object-[center_35%] transition-transform duration-500 ease-out group-hover:scale-105 filter contrast-105"
+                    width="960"
+                    height="536"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover object-[center_35%] transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.03]"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80 pointer-events-none" />
@@ -241,12 +243,12 @@ export default function ProjectsGrid({ projects = [] }) {
                 {/* Status Badges */}
                 <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                   {p.underWork ? (
-                    <span className="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-surface/90 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-400 backdrop-blur-md shadow-xs">
+                    <span className="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-surface/95 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-400 shadow-xs">
                       <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
                       In Progress
                     </span>
                   ) : p.website ? (
-                    <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-surface/90 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-emerald-400 backdrop-blur-md shadow-xs">
+                    <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-surface/95 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-emerald-400 shadow-xs">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       Live Platform
                     </span>
@@ -254,7 +256,7 @@ export default function ProjectsGrid({ projects = [] }) {
                 </div>
 
                 {/* Year Pill */}
-                <span className="absolute right-3 top-3 rounded-full border border-white/10 bg-surface/90 px-2 py-0.5 font-mono text-[10px] text-slate-400 backdrop-blur-md shadow-xs">
+                <span className="absolute right-3 top-3 rounded-full border border-white/10 bg-surface/95 px-2 py-0.5 font-mono text-[10px] text-slate-400 shadow-xs">
                   {p.year}
                 </span>
               </div>

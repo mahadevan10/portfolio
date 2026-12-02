@@ -15,7 +15,7 @@ export default function Contact() {
       {/* Background ambient lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-gold/5 blur-[160px]"
+        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[460px] w-[660px] -translate-x-1/2 rounded-full ambient-glow-soft"
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -35,10 +35,10 @@ export default function Contact() {
               key={label}
               href={href}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-surface/75 p-4 sm:p-5 backdrop-blur-xl card-institutional-hover hover:border-gold/40"
+              className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-surface/95 p-4 sm:p-5 card-institutional-hover hover:border-gold/40"
             >
               <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-                <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold-light group-hover:scale-105 group-hover:border-gold transition-all">
+                <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold-light transition-transform duration-200 group-hover:scale-105 group-hover:border-gold">
                   <Icon size={18} />
                 </div>
                 <div className="min-w-0 flex-1 pr-2">

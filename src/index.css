@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  @apply bg-paper text-ink font-sans antialiased overflow-x-hidden;
+  @apply bg-paper text-ink font-sans antialiased overflow-x-clip;
 }
 
 /* Hairline financial ledger grid */
@@ -24,18 +24,39 @@ body {
   background-size: 28px 28px;
 }
 
+/* GPU-free ambient radial gradients (zero blur filter cost) */
+.ambient-glow-gold {
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 160, 89, 0.09) 0%,
+    rgba(12, 35, 64, 0.2) 42%,
+    transparent 70%
+  );
+}
+
+.ambient-glow-soft {
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 160, 89, 0.065) 0%,
+    transparent 68%
+  );
+}
+
 /* Institutional Wall Street elevation and hairline styling */
 .card-institutional {
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .card-institutional-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-institutional-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(197, 160, 89, 0.35);
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(197, 160, 89, 0.38);
 }
 
 /* Custom modern dark scrollbar */
@@ -85,9 +106,42 @@ section[id] {
   scroll-margin-top: 6rem;
 }
 
+/* Smooth GPU-composited animations for the AI agent boot loader */
+@keyframes agent-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes agent-pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.15;
+  }
+}
+
+.animate-dash-flow {
+  animation: agent-dash-flow 0.9s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: agent-pulse-ring 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Reduce motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-dash-flow,
+  .animate-pulse-ring {
+    animation: none;
   }
 }

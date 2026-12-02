@@ -6,7 +6,7 @@ function FactsRail({ isMobile = false }) {
   const statIcons = [GitCommit, GitPullRequest, Bot, Server]
 
   return (
-    <div className={`${isMobile ? '' : 'lg:sticky lg:top-28'} rounded-2xl border border-white/[0.08] bg-surface/80 p-5 backdrop-blur-xl card-institutional`}>
+    <div className={`${isMobile ? '' : 'lg:sticky lg:top-28'} rounded-2xl border border-white/[0.08] bg-surface/95 p-5 card-institutional`}>
       <div className="border-b border-white/[0.08] pb-4">
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-gold font-semibold">
           <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_6px_#c5a059]" />
@@ -36,7 +36,7 @@ function FactsRail({ isMobile = false }) {
             return (
               <div
                 key={s.label}
-                className="flex items-center gap-3 rounded-xl border border-gold/20 bg-gold/5 p-2.5 transition-all hover:border-gold/40 hover:bg-gold/10"
+                className="flex items-center gap-3 rounded-xl border border-gold/20 bg-gold/5 p-2.5 transition-colors duration-200 hover:border-gold/40 hover:bg-gold/10"
               >
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold/15 text-gold-light">
                   <Icon size={15} />
@@ -81,7 +81,7 @@ export default function Experience() {
       {/* Background ambient lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/4 -z-10 h-[500px] w-[500px] rounded-full bg-gold/5 blur-[160px]"
+        className="pointer-events-none absolute right-0 top-1/4 -z-10 h-[560px] w-[560px] rounded-full ambient-glow-soft"
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -93,7 +93,7 @@ export default function Experience() {
         <article className="mt-10 sm:mt-12 grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
             {/* Role Header */}
-            <div className="rounded-2xl border border-white/[0.08] bg-surface/75 p-5 sm:p-8 backdrop-blur-sm card-institutional">
+            <div className="rounded-2xl border border-white/[0.08] bg-surface/95 p-5 sm:p-8 card-institutional">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs uppercase tracking-widest text-gold font-semibold">
                   {winbold.company}
@@ -122,7 +122,7 @@ export default function Experience() {
             </div>
 
             {/* Quantitative Architecture Specifications & Technical Deep-Dive */}
-            <div className="my-8 sm:my-10 rounded-2xl border border-white/[0.08] bg-surface-elevated/70 p-5 sm:p-7 backdrop-blur-xl card-institutional">
+            <div className="my-8 sm:my-10 rounded-2xl border border-white/[0.08] bg-surface-elevated/90 p-5 sm:p-7 card-institutional">
               <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
                 <div className="flex items-center gap-2">
                   <Cpu size={16} className="text-gold shrink-0" />
@@ -188,7 +188,7 @@ export default function Experience() {
                 {winbold.problems.map((p, idx) => (
                   <div
                     key={p.heading}
-                    className="group rounded-xl border border-white/[0.08] bg-surface/70 p-4 sm:p-5 transition-all duration-200 hover:border-gold/40 hover:bg-surface/90 card-institutional"
+                    className="group rounded-xl border border-white/[0.08] bg-surface/90 p-4 sm:p-5 transition-colors duration-200 hover:border-gold/40 hover:bg-surface card-institutional"
                   >
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-xs text-gold">
                       <span className="text-gold-dim font-bold shrink-0">0{idx + 1} —</span>
@@ -212,7 +212,7 @@ export default function Experience() {
         </article>
 
         {/* Co-Founder Role: CodeCraft Ventures */}
-        <article className="mt-12 sm:mt-16 rounded-2xl border border-white/[0.08] bg-surface/50 p-5 sm:p-8 backdrop-blur-sm transition-all hover:border-white/20 card-institutional">
+        <article className="mt-12 sm:mt-16 rounded-2xl border border-white/[0.08] bg-surface/90 p-5 sm:p-8 transition-colors duration-200 hover:border-white/20 card-institutional">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <h3 className="flex items-center gap-2 font-serif text-2xl font-bold text-white">
               <span>{codecraft.company}</span>

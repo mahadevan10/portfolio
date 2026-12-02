@@ -16,7 +16,7 @@ export default function Skills() {
       {/* Ambient background light */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-10 top-1/2 -z-10 h-[400px] w-[400px] rounded-full bg-gold/5 blur-[160px]"
+        className="pointer-events-none absolute right-10 top-1/2 -z-10 h-[460px] w-[460px] rounded-full ambient-glow-soft"
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -34,11 +34,11 @@ export default function Skills() {
             return (
               <div
                 key={group.title}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-surface/75 p-5 sm:p-6 backdrop-blur-xl card-institutional-hover"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-surface/95 p-5 sm:p-6 card-institutional-hover"
               >
                 <div>
                   <div className="flex items-center gap-3 border-b border-white/[0.08] pb-4">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-gold/30 bg-gold/10 text-gold-light group-hover:scale-105 group-hover:border-gold transition-all">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-gold/30 bg-gold/10 text-gold-light transition-transform duration-200 group-hover:scale-105 group-hover:border-gold">
                       <Icon size={18} />
                     </div>
                     <div>
@@ -55,7 +55,7 @@ export default function Skills() {
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-md border border-white/10 bg-paper/80 px-2.5 py-1 font-mono text-xs text-slate-300 transition-all duration-200 hover:border-gold/40 hover:bg-gold/10 hover:text-gold-light"
+                        className="rounded-md border border-white/10 bg-paper/80 px-2.5 py-1 font-mono text-xs text-slate-300 transition-colors duration-200 hover:border-gold/40 hover:bg-gold/10 hover:text-gold-light"
                       >
                         {item}
                       </span>

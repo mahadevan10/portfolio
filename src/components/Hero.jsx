@@ -11,16 +11,16 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative mx-auto max-w-5xl px-4 sm:px-6 pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-20">
-      {/* Ambient institutional lighting */}
+      {/* Ambient institutional lighting (pure radial gradient, zero CSS blur cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-[450px] w-[650px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-gold/10 via-navy/30 to-transparent blur-[160px]"
+        className="pointer-events-none absolute -top-20 left-1/2 -z-10 h-[540px] w-[780px] -translate-x-1/2 rounded-full ambient-glow-gold"
       />
 
       <div className="flex flex-col-reverse items-start gap-8 sm:gap-12 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-prose">
           {/* Status Badge */}
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl sm:rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-gold-light backdrop-blur-md">
+          <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl sm:rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-gold-light">
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="relative inline-flex h-2 w-2 rounded-full bg-gold shadow-[0_0_8px_#c5a059]" />
             </span>
@@ -47,15 +47,15 @@ export default function Hero() {
           <div className="mt-8 flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center gap-3 sm:gap-4">
             <a
               href="#experience"
-              className="group flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 font-mono text-xs font-semibold text-slate-950 shadow-[0_4px_20px_rgba(197,160,89,0.3)] transition-all duration-200 hover:bg-gold-light hover:shadow-[0_6px_25px_rgba(197,160,89,0.45)] hover:-translate-y-0.5"
+              className="group flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 font-mono text-xs font-semibold text-slate-950 shadow-[0_4px_20px_rgba(197,160,89,0.28)] transition-[background-color,transform] duration-200 hover:bg-gold-light hover:-translate-y-0.5"
             >
               <span>Review System Architecture</span>
-              <ArrowDown size={14} className="transition-transform group-hover:translate-y-0.5" />
+              <ArrowDown size={14} className="transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
 
             <a
               href="#projects"
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-surface-elevated/80 px-6 py-3 font-mono text-xs font-medium text-slate-200 backdrop-blur-sm transition-all hover:border-gold/40 hover:bg-surface-subtle hover:text-white"
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-surface-elevated px-6 py-3 font-mono text-xs font-medium text-slate-200 transition-colors duration-200 hover:border-gold/40 hover:bg-surface-subtle hover:text-white"
             >
               <span>Production Deployments</span>
             </a>
@@ -73,19 +73,21 @@ export default function Hero() {
         <div className="relative shrink-0 self-center sm:self-auto">
           {/* Subtle gold ambient glow */}
           <div
-            className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-gold/15 via-navy/30 to-transparent blur-xl"
+            className="pointer-events-none absolute -inset-8 -z-10 rounded-full ambient-glow-gold"
             aria-hidden="true"
           />
 
           {/* Clean institutional double frame */}
-          <div className="relative rounded-3xl p-2 border border-gold/30 bg-surface/90 backdrop-blur-md shadow-2xl">
+          <div className="relative rounded-3xl p-2 border border-gold/30 bg-surface shadow-2xl">
             <div className="overflow-hidden rounded-2xl ring-1 ring-white/15">
               <img
                 src={profile.photo}
                 alt={profile.name}
-                width="224"
-                height="224"
-                className="h-36 w-36 xs:h-44 xs:w-44 sm:h-48 sm:w-48 lg:h-52 lg:w-52 object-cover object-center filter contrast-[1.04]"
+                width="208"
+                height="208"
+                fetchPriority="high"
+                decoding="sync"
+                className="h-36 w-36 xs:h-44 xs:w-44 sm:h-48 sm:w-48 lg:h-52 lg:w-52 object-cover object-center"
               />
             </div>
           </div>
@@ -93,7 +95,7 @@ export default function Hero() {
       </div>
 
       {/* Production Systems Specifications Bar */}
-      <div className="mt-12 sm:mt-14 rounded-2xl border border-white/[0.08] bg-surface/80 p-4 sm:p-5 backdrop-blur-xl card-institutional">
+      <div className="mt-12 sm:mt-14 rounded-2xl border border-white/[0.08] bg-surface/95 p-4 sm:p-5 card-institutional">
         <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-white/[0.06] font-mono text-[10px] uppercase tracking-wider text-slate-400">
           <Activity size={13} className="text-gold" />
           <span>Core Production Architecture & Execution Standards</span>

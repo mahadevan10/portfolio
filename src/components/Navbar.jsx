@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { profile } from '../data/profile'
-import { FileDown, Menu, X, Terminal, Radio } from 'lucide-react'
+import { FileDown, Menu, X } from 'lucide-react'
 
 const links = [
   { href: '#about', label: 'About' },
@@ -13,9 +13,16 @@ const links = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const scrolledRef = useRef(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
+    const handleScroll = () => {
+      const next = window.scrollY > 20
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next
+        setScrolled(next)
+      }
+    }
     const handleResize = () => {
       if (window.innerWidth >= 768) setIsOpen(false)
     }
@@ -38,12 +45,12 @@ export default function Navbar() {
   const close = () => setIsOpen(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 py-3 sm:py-4 transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 py-3 sm:py-4 transform-gpu">
       <nav
-        className={`w-full max-w-5xl rounded-2xl border transition-all duration-300 ${
+        className={`w-full max-w-5xl rounded-2xl border transition-colors duration-200 ${
           scrolled
-            ? 'border-white/15 bg-surface/85 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl'
-            : 'border-white/10 bg-surface/60 backdrop-blur-lg'
+            ? 'border-white/15 bg-surface/95 shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-md'
+            : 'border-white/10 bg-surface/85 backdrop-blur-sm'
         }`}
       >
         <div className="flex items-center justify-between px-4 py-2.5 sm:px-6">
@@ -55,7 +62,8 @@ export default function Navbar() {
                 alt=""
                 width="36"
                 height="36"
-                className="h-9 w-9 rounded-full object-cover ring-1 ring-gold/40 transition-transform group-hover:scale-105"
+                decoding="async"
+                className="h-9 w-9 rounded-full object-cover ring-1 ring-gold/40 transition-transform duration-200 group-hover:scale-105"
               />
               <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 items-center justify-center">
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
@@ -80,7 +88,7 @@ export default function Navbar() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="text-slate-300 transition-all hover:text-gold"
+                    className="text-slate-300 transition-colors hover:text-gold"
                   >
                     {l.label}
                   </a>
@@ -94,7 +102,7 @@ export default function Navbar() {
             <a
               href={profile.resume}
               download
-              className="flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-4 py-1.5 font-mono text-xs font-semibold text-gold-light shadow-sm transition-all hover:border-gold hover:bg-gold hover:text-slate-950"
+              className="flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-4 py-1.5 font-mono text-xs font-semibold text-gold-light shadow-sm transition-colors duration-200 hover:border-gold hover:bg-gold hover:text-slate-950"
             >
               <FileDown size={13} />
               <span>Resume</span>

@@ -10,7 +10,7 @@ export default function About() {
       {/* Background glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/4 top-0 -z-10 h-[450px] w-[450px] rounded-full bg-gold/5 blur-[160px]"
+        className="pointer-events-none absolute left-1/4 top-0 -z-10 h-[520px] w-[520px] rounded-full ambient-glow-soft"
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -21,7 +21,7 @@ export default function About() {
         <div className="mt-10 sm:mt-12 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Engineering Narrative (7 cols) */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="rounded-2xl border border-white/[0.08] bg-surface/75 p-5 sm:p-8 backdrop-blur-xl card-institutional">
+            <div className="rounded-2xl border border-white/[0.08] bg-surface/95 p-5 sm:p-8 card-institutional">
               <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-gold">
                 <Compass size={14} />
                 <span>Capital Markets Focus & Engineering Rigor</span>
@@ -39,7 +39,7 @@ export default function About() {
 
           {/* Education & Credential Card (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/[0.08] bg-surface/75 p-5 sm:p-8 backdrop-blur-xl card-institutional transition-all hover:border-gold/40">
+            <div className="rounded-2xl border border-white/[0.08] bg-surface/95 p-5 sm:p-8 card-institutional transition-colors duration-200 hover:border-gold/40">
               <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-gold">
                 <GraduationCap size={16} />
                 <span>Academic Foundation</span>
